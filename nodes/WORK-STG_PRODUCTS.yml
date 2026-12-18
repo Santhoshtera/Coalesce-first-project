@@ -1,0 +1,96 @@
+fileVersion: 1
+id: 340b2e24-5460-48cf-8ae0-2e8fa24205e9
+name: STG_PRODUCTS
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ca9c1b94-b233-4a29-bbe5-9499cd4a057d
+          stepCounter: 340b2e24-5460-48cf-8ae0-2e8fa24205e9
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: PRODUCT_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 15e5f420-b33e-4b54-b87a-a7dc516153fc
+                stepCounter: 71245c34-6779-4d19-b734-2331b67d59b8
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: da80a9a3-1284-4f26-ae05-823ac80c2265
+          stepCounter: 340b2e24-5460-48cf-8ae0-2e8fa24205e9
+        config: {}
+        dataType: VARCHAR(100)
+        description: ""
+        name: PRODUCT_NAME
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: b67f4b25-87c2-4655-add9-2de08c7eb60d
+                stepCounter: 71245c34-6779-4d19-b734-2331b67d59b8
+            transform: TRIM(PRODUCT_NAME)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: b6138d66-681b-444f-b840-bb59bfb7a112
+          stepCounter: 340b2e24-5460-48cf-8ae0-2e8fa24205e9
+        config: {}
+        dataType: VARCHAR(100)
+        description: ""
+        name: CATEGORY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 6f87617c-cf59-49aa-a128-2f421a70857a
+                stepCounter: 71245c34-6779-4d19-b734-2331b67d59b8
+            transform: UPPER(CATEGORY)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: abaf9117-4867-4fcf-b3a0-7cee6c8a4a2f
+          stepCounter: 340b2e24-5460-48cf-8ae0-2e8fa24205e9
+        config: {}
+        dataType: NUMBER(10,2)
+        description: ""
+        name: UNIT_PRICE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 0943af5b-7aac-40e9-9925-8fabce10bbc2
+                stepCounter: 71245c34-6779-4d19-b734-2331b67d59b8
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          PRODUCTS: 71245c34-6779-4d19-b734-2331b67d59b8
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SRC
+            nodeName: PRODUCTS
+        join:
+          joinCondition: FROM {{ ref('SRC', 'PRODUCTS') }} "PRODUCTS"
+        name: STG_PRODUCTS
+        noLinkRefs: []
+  name: STG_PRODUCTS
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node

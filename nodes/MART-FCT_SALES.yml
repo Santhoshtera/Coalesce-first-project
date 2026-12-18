@@ -1,0 +1,143 @@
+fileVersion: 1
+id: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+name: FCT_SALES
+operation:
+  config:
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: MART
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 0b59cc7b-41b3-4c7d-bd10-d65719512231
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        isBusinessKey: true
+        name: ORDER_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 7da0054e-adae-4f63-8409-31135f5d4e56
+                stepCounter: 462b291e-4c0a-4566-bad2-23cbc9f04663
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e27ef5ef-0170-4304-9b9b-961b15a3bc24
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: CUSTOMER_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: b0a0e6c7-af29-4ad7-8471-bcae87a39b51
+                stepCounter: 462b291e-4c0a-4566-bad2-23cbc9f04663
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 943e866a-5199-460f-bd5c-a504aa765791
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: PRODUCT_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 32ef74e1-eb57-4df7-87a8-262b17b76e22
+                stepCounter: 462b291e-4c0a-4566-bad2-23cbc9f04663
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: add54a95-0ccb-4294-9401-1d2469a6bb8b
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: QUANTITY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 85ecbf28-cec9-4a23-af6d-73c126e1eaff
+                stepCounter: 462b291e-4c0a-4566-bad2-23cbc9f04663
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 94bc262f-75a4-4f82-9ffe-a99ba9415942
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: DATE
+        description: ""
+        name: ORDER_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 41e8feb9-5ecb-409f-84b5-b13e61e91711
+                stepCounter: 462b291e-4c0a-4566-bad2-23cbc9f04663
+            transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 6f5d81b5-f90a-4090-b2f3-c7bb08895740
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: TIMESTAMP
+        defaultValue: ""
+        description: ""
+        isSystemCreateDate: true
+        name: SYSTEM_CREATE_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: CAST(CURRENT_TIMESTAMP AS TIMESTAMP)
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8e119a0c-d912-4b13-89fc-459f0cc4445f
+          stepCounter: 9e20296e-d3b2-462c-ad8f-79d61d2bd42c
+        config: {}
+        dataType: TIMESTAMP
+        defaultValue: ""
+        description: ""
+        isSystemUpdateDate: true
+        name: SYSTEM_UPDATE_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: CAST(CURRENT_TIMESTAMP AS TIMESTAMP)
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          STG_ORDERS: 462b291e-4c0a-4566-bad2-23cbc9f04663
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_ORDERS
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_ORDERS') }} "STG_ORDERS"
+        name: FCT_SALES
+        noLinkRefs: []
+  name: FCT_SALES
+  overrideSQL: false
+  schema: ""
+  sqlType: Fact
+  type: sql
+  version: 1
+type: Node

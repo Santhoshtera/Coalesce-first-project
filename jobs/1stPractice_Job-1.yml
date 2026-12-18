@@ -1,0 +1,6 @@
+excludeSelector: ""
+fileVersion: 1
+id: "1"
+includeSelector: "{ location: \"MART\" name: \"DIM_CUSTOMERS\" } OR { location: \"WORK\" name: \"STG_CUSTOMERS\" } OR { location: \"WORK\" name: \"STG_ORDERS\" } OR { location: \"WORK\" name: \"STG_PRODUCTS\" } OR { location: \"MART\" name: \"DIM_PRODUCTS\" } OR { location: \"MART\" name: \"FCT_SALES\" }"
+name: 1st Practice_Job
+type: Job

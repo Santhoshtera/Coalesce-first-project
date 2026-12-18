@@ -1,0 +1,97 @@
+fileVersion: 1
+id: 567c4ba1-ec53-4573-84d7-c93db3077b02
+name: STG_CUSTOMERS
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 1ddde3fe-5a95-4718-9600-a3678cfa49e5
+          stepCounter: 567c4ba1-ec53-4573-84d7-c93db3077b02
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: CUSTOMER_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: cdee5ab9-5146-48bf-9554-35d8e473d600
+                stepCounter: 7aa87af0-e39b-4df8-84c9-22f0a64caf78
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e143e0c6-c8a3-4e50-a08a-1b0de30a7b55
+          stepCounter: 567c4ba1-ec53-4573-84d7-c93db3077b02
+        config: {}
+        dataType: VARCHAR(100)
+        description: ""
+        name: CUSTOMER_NAME
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 3c531488-582f-4a84-b809-e097d1f90aa6
+                stepCounter: 7aa87af0-e39b-4df8-84c9-22f0a64caf78
+            transform: |
+              TRIM(CUSTOMER_NAME)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 77b6a467-7a72-4c87-a21b-b5dcc8216daa
+          stepCounter: 567c4ba1-ec53-4573-84d7-c93db3077b02
+        config: {}
+        dataType: VARCHAR(100)
+        description: ""
+        name: CITY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 11dbe393-7809-455d-b5f8-7cde836b52d9
+                stepCounter: 7aa87af0-e39b-4df8-84c9-22f0a64caf78
+            transform: UPPER(CITY)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: dacb9824-4a0d-4f28-8e27-aad20d62c097
+          stepCounter: 567c4ba1-ec53-4573-84d7-c93db3077b02
+        config: {}
+        dataType: VARCHAR(150)
+        description: ""
+        name: EMAIL
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 64551ff4-a57f-4fd7-a397-66e451f5bf94
+                stepCounter: 7aa87af0-e39b-4df8-84c9-22f0a64caf78
+            transform: LOWER(EMAIL)
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          CUSTOMERS: 7aa87af0-e39b-4df8-84c9-22f0a64caf78
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SRC
+            nodeName: CUSTOMERS
+        join:
+          joinCondition: FROM {{ ref('SRC', 'CUSTOMERS') }} "CUSTOMERS"
+        name: STG_CUSTOMERS
+        noLinkRefs: []
+  name: STG_CUSTOMERS
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node
