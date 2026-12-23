@@ -1,0 +1,20 @@
+fileVersion: 1
+id: "4"
+mappingDefinitions:
+  ANALYSIS:
+    database: PRACTICE_DB
+    schema: ANALYTICS
+  MART:
+    database: PRACTICE_DB
+    schema: MART
+  RAW:
+    database: PRACTICE_DB
+    schema: RAW
+  SRC:
+    database: PRACTICE_DB
+    schema: RAW
+  WORK:
+    database: PRACTICE_DB
+    schema: STAGING
+name: Practice_Env
+type: Environment
